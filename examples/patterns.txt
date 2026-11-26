@@ -1,0 +1,13 @@
+# Example patterns to audit with RegexScope
+# Usage: while read p; do python -m regexscope audit "$p"; done < patterns.txt
+
+# safe
+\d{2,4}
+(?P<year>\d{4})-(?P<mon>\d{2})
+^\S+@\S+\.\S+$
+
+# dangerous (classic ReDoS)
+(a+)+$
+(a|aa)+$
+(a*)*b
+(?<=a+)b

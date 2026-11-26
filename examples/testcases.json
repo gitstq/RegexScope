@@ -1,0 +1,11 @@
+[
+  {"pattern": "\\d+", "input": "order-12345", "expect": "match"},
+  {"pattern": "^[A-Za-z0-9_]{3,16}$", "input": "dev_2026", "expect": "match"},
+  {"pattern": "^[A-Za-z0-9_]{3,16}$", "input": "ab", "expect": "no-match"},
+  {"pattern": "(?P<year>\\d{4})-(?P<mon>\\d{2})", "input": "2026-11",
+   "expect": "group", "value": "2026", "group": 1},
+  {"pattern": "\\berror\\b", "input": "an error occurred", "expect": "match"},
+  {"pattern": "\\berror\\b", "input": "errors", "expect": "no-match"},
+  {"pattern": "[a-f0-9]{8}", "input": "deadbeef", "expect": "match"},
+  {"pattern": "\\S+@\\S+\\.\\S+", "input": "a@b.co", "expect": "match"}
+]
